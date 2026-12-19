@@ -5,7 +5,7 @@ from google.cloud import bigquery
 
 PROJECT_ID = "gcp-data-lab-515320"
 DATASET = "hr_dataset"
-TABLE = "fct_hr_snapshot_unpartitioned"
+TABLE = "fct_hr_snapshot_v2"
 BUCKET = f"{PROJECT_ID}-hr-uploads"
 TARGET_FILE_NAME = "fct_hr_snapshot.csv"
 
@@ -20,7 +20,7 @@ def load_hr_snapshot(request):
     job_config = bigquery.LoadJobConfig(
         source_format=bigquery.SourceFormat.CSV,
         skip_leading_rows=1,
-        write_disposition=bigquery.WriteDisposition.WRITE_APPEND,
+        write_disposition=bigquery.WriteDisposition.WRITE_TRUNCATE,
     )
 
     load_job = bq_client.load_table_from_uri(uri, table_ref, job_config=job_config)
